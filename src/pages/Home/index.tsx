@@ -19,13 +19,9 @@ import {
   Button,
 } from '@mui/material'
 import {
-  loadBooks,
   setSearch,
   setGenre,
-  setOnlyAvailable,
-  selectFilteredBooks,
-  selectGenres,
-  selectNewBooks,
+  setOnlyAvailable
 } from '../../store/booksSlice'
 import type { RootState, AppDispatch } from '../../store'
 import BookCard from './BookCard'
@@ -142,13 +138,10 @@ export default function Home() {
   const dispatch = useDispatch<AppDispatch>()
   const navigate = useNavigate()
   const { status, search, genre, onlyAvailable } = useSelector((state: RootState) => state.books)
-  const filteredBooks = useSelector(selectFilteredBooks)
-  const genres = useSelector(selectGenres)
-  const newBooks = useSelector(selectNewBooks)
 
   useEffect(() => {
     if (status === 'idle') {
-      dispatch(loadBooks())
+      <h1>'Статус IDle'</h1>
     }
   }, [status, dispatch])
 
@@ -191,13 +184,17 @@ export default function Home() {
           </Box>
         )}
 
-        {status === 'succeeded' && (
+        {status === 'succeeded' && 
+        (
           <Box sx={gridStyle}>
-            {newBooks.map((book) => (
+            {/* {newBooks.map((book) => (
               <BookCard key={book.id} book={book} />
-            ))}
+            ))} */}
           </Box>
-        )}
+        )
+        
+        
+        }
       </Box>
 
       <Box id="catalog" sx={{ maxWidth: 1200, mx: 'auto', mt: 10, pt: 4 }}>
@@ -216,11 +213,12 @@ export default function Home() {
           <FormControl size="small" sx={{ minWidth: 180 }}>
             <InputLabel>Жанр</InputLabel>
             <Select value={genre} label="Жанр" onChange={(e) => dispatch(setGenre(e.target.value))}>
-              {genres.map((g) => (
+              {/* {genres.map((g) => (
                 <MenuItem key={g} value={g}>
                   {g === 'all' ? 'Все жанры' : g}
                 </MenuItem>
-              ))}
+              )
+              )} */}
             </Select>
           </FormControl>
           <FormControlLabel
@@ -248,9 +246,9 @@ export default function Home() {
 
         {status === 'succeeded' && (
           <Box sx={gridStyle}>
-            {filteredBooks.map((book) => (
+            {/* {filteredBooks.map((book) => (
               <BookCard key={book.id} book={book} />
-            ))}
+            ))} */}
           </Box>
         )}
       </Box>

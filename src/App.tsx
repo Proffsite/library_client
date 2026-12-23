@@ -1,4 +1,7 @@
 import "./App.css";
+import { useEffect } from "react";
+
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home/index.tsx";
 // import Catalog from "./pages/electronic catalog/index.tsx";
@@ -9,8 +12,21 @@ import Home from "./pages/Home/index.tsx";
 // import Booking from "./pages/booking/index.tsx";
 // import Info from "./pages/info/index.tsx";
 import { MainLayout } from "./layout/MainLayout.tsx";
+import { useAppDispatch } from "./store/index.ts";
+import { fetchPotterBooks } from "./store/booksSlice.ts";
 
 function App() {
+
+  const dispatch = useAppDispatch();
+  // const { items: books, status, error } = useAppSelector((state) => state.books);
+
+  useEffect(() => {
+    // if (status === 'idle') {
+      dispatch(fetchPotterBooks());
+    
+  }, [dispatch]);
+
+
   return (
     <BrowserRouter>
       <div className="app-wrapper">
