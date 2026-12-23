@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { ImageCarousel } from '../../image_carusel'
+import { ImageCarousel } from '../../components/image_carusel'
 import {
   Box,
   Typography,
@@ -26,8 +26,8 @@ import {
   selectFilteredBooks,
   selectGenres,
   selectNewBooks,
-} from '../../../src/store/booksSlice'
-import type { RootState, AppDispatch } from '../../../src/store'
+} from '../../store/booksSlice'
+import type { RootState, AppDispatch } from '../../store'
 import BookCard from './BookCard'
 
 import LocalLibraryIcon from '@mui/icons-material/LocalLibrary'

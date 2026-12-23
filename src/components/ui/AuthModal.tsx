@@ -12,7 +12,7 @@ import {
   Box,
   Typography,
 } from '@mui/material'
-import { login, register, type User } from '../src/store/userSlice'
+//import { login, register, type User } from '../../store/userSlice'
 
 interface AuthModalProps {
   open: boolean
@@ -37,17 +37,17 @@ export default function AuthModal({ open, onClose }: AuthModalProps) {
       return
     }
 
-    const user: User = {
-      name: tab === 1 ? name : email.split('@')[0],
-      email,
-      cardNumber: tab === 1 ? `LIB-${Date.now().toString().slice(-6)}` : undefined,
-    }
+    // const user: User = {
+    //   name: tab === 1 ? name : email.split('@')[0],
+    //   email,
+    //   cardNumber: tab === 1 ? `LIB-${Date.now().toString().slice(-6)}` : undefined,
+    // }
 
-    if (tab === 1) {
-      dispatch(register(user))
-    } else {
-      dispatch(login(user))
-    }
+    // if (tab === 1) {
+    //   dispatch(register(user))
+    // } else {
+    //   dispatch(login(user))
+    // }
 
     setError('')
     setName('')

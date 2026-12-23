@@ -1,5 +1,5 @@
 import { Card, CardContent, CardMedia, Chip, Stack, Typography, Box } from '@mui/material'
-import type { Book } from '../../../src/store/api'
+import type { Book } from '../../store/api'
 
 export default function BookCard({ book }: { book: Book }) {
   return (

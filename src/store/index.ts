@@ -1,11 +1,9 @@
 import { configureStore } from '@reduxjs/toolkit'
 import booksReducer from './booksSlice'
-import userReducer from './userSlice'
-
 export const store = configureStore({
   reducer: {
     books: booksReducer,
-    user: userReducer,
+    // user: userReducer,
   },
   devTools: true,
 })

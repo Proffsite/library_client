@@ -14,11 +14,11 @@ import Avatar from '@mui/material/Avatar'
 import PersonIcon from '@mui/icons-material/Person'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, useNavigate } from 'react-router-dom'
-import AuthModal from './AuthModal'
-import { logout } from '../src/store/userSlice'
-import type { RootState } from '../src/store'
+import AuthModal from '../components/ui/AuthModal'
+// import { logout } from '../store/userSlice'
+//import type { RootState } from '../store'
 
-import logo from '../src/img/logo.png'
+import logo from '../img/logo.png'
 
 const pages = [
   { label: 'Главная', path: '/' },
@@ -42,7 +42,7 @@ function Header() {
 
   const dispatch = useDispatch()
   const navigate = useNavigate()
-  const user = useSelector((state: RootState) => state.user.user)
+  //const user = useSelector((state: RootState) => state.user.user)
 
   const handleOpenNavMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorElNav(event.currentTarget)
@@ -54,7 +54,7 @@ function Header() {
   const handleCloseUserMenu = () => setAnchorElUser(null)
 
   const handleLogout = () => {
-    dispatch(logout())
+    // dispatch(logout())
     handleCloseUserMenu()
   }
 
@@ -171,7 +171,7 @@ function Header() {
           </Box>
 
           <Box sx={{ flexGrow: 0 }}>
-            {user ? (
+            {/* {user ? (
               <>
                 <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
                   <Avatar src={user.avatar} sx={{ bgcolor: '#2e7d32' }}>
@@ -199,7 +199,7 @@ function Header() {
                   <MenuItem onClick={handleLogout}>Выйти</MenuItem>
                 </Menu>
               </>
-            ) : (
+            ) : ( */}
               <Button
                 variant="contained"
                 startIcon={<PersonIcon sx={{ fontSize: 16 }} />}
@@ -220,7 +220,8 @@ function Header() {
               >
                 Личный кабинет
               </Button>
-            )}
+            {/* ) */}
+            {/* } */}
           </Box>
         </Toolbar>
       </Container>
