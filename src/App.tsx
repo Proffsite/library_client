@@ -13,7 +13,7 @@ import Home from "./pages/Home/index.tsx";
 // import Info from "./pages/info/index.tsx";
 import { MainLayout } from "./layout/MainLayout.tsx";
 import { useAppDispatch } from "./store/index.ts";
-import { fetchPotterBooks } from "./store/booksSlice.ts";
+import { fetchOpenLibraryPage } from "./store/booksSlice.ts";
 
 function App() {
 
@@ -22,7 +22,7 @@ function App() {
 
   useEffect(() => {
     // if (status === 'idle') {
-      dispatch(fetchPotterBooks());
+      dispatch(fetchOpenLibraryPage({query: 'fantasy', page: 2, limit: 20}));
     
   }, [dispatch]);
 

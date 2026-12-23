@@ -8,4 +8,13 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server: {
+    proxy: {
+      '/api/gutendex': {
+        target: 'https://gutendex.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/gutendex/, ''),
+      },
+    },
+  },
 })
