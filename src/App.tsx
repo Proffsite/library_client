@@ -42,6 +42,10 @@ function App() {
               <Route path="/feedback" element={<Feedback />} />
               <Route path="/booking/:eventSlug" element={<Booking />} />
               <Route path="/info/:page" element={<Info />} />
+
+              <Route path="/events" element={<Events />} />
+
+              
             </Routes>
           </main>
 
