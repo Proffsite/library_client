@@ -12,22 +12,15 @@ import Button from '@mui/material/Button'
 import MenuItem from '@mui/material/MenuItem'
 import Avatar from '@mui/material/Avatar'
 import PersonIcon from '@mui/icons-material/Person'
-import { useDispatch, useSelector } from 'react-redux'
-import { Link, useNavigate } from 'react-router-dom'
+import { useSelector } from 'react-redux'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import AuthModal from '../components/ui/AuthModal'
-// import { logout } from '../store/userSlice'
-//import type { RootState } from '../store'
+import type { RootState } from '../store'
 
 import logo from '../img/logo.png'
 
 const pages = [
-  { label: 'Главная', path: '/' },
-  { label: 'Новинки книг', hash: '#new' },
-<<<<<<< HEAD
   { label: 'Электронный каталог', path: '/catalog' },
-=======
-  { label: 'Электронный каталог', hash: '#catalog' },
->>>>>>> 8e6b4cd64bdef8dee48f37f78ae234e7f4e7653e
   { label: 'Услуги', hash: '#services' },
   { label: 'Мероприятия', hash: '#events' },
   { label: 'Контакты', hash: '#contacts' },
@@ -40,26 +33,26 @@ function LogoImage({ sx }: { sx?: SxProps<Theme> }) {
 }
 
 function Header() {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const user = useSelector((state: RootState) => state.user.user)
+  const isHome = location.pathname === '/'
   const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null)
-  const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(null)
   const [authOpen, setAuthOpen] = React.useState(false)
 
-  const dispatch = useDispatch()
-  const navigate = useNavigate()
-  //const user = useSelector((state: RootState) => state.user.user)
+  const navItems = isHome ? pages : [{ label: 'Главная', path: '/' }, ...pages]
 
   const handleOpenNavMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorElNav(event.currentTarget)
   }
-  const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorElUser(event.currentTarget)
-  }
   const handleCloseNavMenu = () => setAnchorElNav(null)
-  const handleCloseUserMenu = () => setAnchorElUser(null)
 
-  const handleLogout = () => {
-    // dispatch(logout())
-    handleCloseUserMenu()
+  const handleAccountClick = () => {
+    if (user) {
+      navigate('/profile')
+    } else {
+      setAuthOpen(true)
+    }
   }
 
   return (
@@ -99,7 +92,7 @@ function Header() {
               onClose={handleCloseNavMenu}
               sx={{ display: { xs: 'block', md: 'none' } }}
             >
-              {pages.map((page) =>
+              {navItems.map((page) =>
                 page.path ? (
                   <MenuItem
                     key={page.label}
@@ -131,7 +124,7 @@ function Header() {
           </Box>
 
           <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' }, justifyContent: 'center', gap: 1.5 }}>
-            {pages.map((page) =>
+            {navItems.map((page) =>
               page.path ? (
                 <Button
                   key={page.label}
@@ -175,57 +168,34 @@ function Header() {
           </Box>
 
           <Box sx={{ flexGrow: 0 }}>
-            {/* {user ? (
-              <>
-                <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                  <Avatar src={user.avatar} sx={{ bgcolor: '#2e7d32' }}>
-                    {user.name.charAt(0).toUpperCase()}
+            <Button
+              variant="contained"
+              startIcon={
+                user ? (
+                  <Avatar src={user.avatar} sx={{ width: 24, height: 24, fontSize: 12, bgcolor: '#1b4332' }}>
+                    {user.name?.[0]?.toUpperCase()}
                   </Avatar>
-                </IconButton>
-                <Menu
-                  anchorEl={anchorElUser}
-                  anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-                  transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-                  open={Boolean(anchorElUser)}
-                  onClose={handleCloseUserMenu}
-                >
-                  <MenuItem disabled>
-                    <Typography variant="body2">{user.email}</Typography>
-                  </MenuItem>
-                  <MenuItem
-                    onClick={() => {
-                      handleCloseUserMenu()
-                      navigate('/profile')
-                    }}
-                  >
-                    Профиль
-                  </MenuItem>
-                  <MenuItem onClick={handleLogout}>Выйти</MenuItem>
-                </Menu>
-              </>
-            ) : ( */}
-              <Button
-                variant="contained"
-                startIcon={<PersonIcon sx={{ fontSize: 16 }} />}
-                onClick={() => setAuthOpen(true)}
-                sx={{
-                  backgroundColor: '#2e7d32',
-                  '&:hover': { backgroundColor: '#1b5e20' },
-                  textTransform: 'none',
-                  borderRadius: '8px',
-                  padding: '5px 10px',
-                  fontWeight: 500,
-                  fontSize: '12px',
-                  whiteSpace: 'nowrap',
-                  lineHeight: 1,
-                  flexShrink: 0,
-                  minWidth: 'auto',
-                }}
-              >
-                Личный кабинет
-              </Button>
-            {/* ) */}
-            {/* } */}
+                ) : (
+                  <PersonIcon sx={{ fontSize: 16 }} />
+                )
+              }
+              onClick={handleAccountClick}
+              sx={{
+                backgroundColor: '#2e7d32',
+                '&:hover': { backgroundColor: '#1b5e20' },
+                textTransform: 'none',
+                borderRadius: '8px',
+                padding: '5px 10px',
+                fontWeight: 500,
+                fontSize: '12px',
+                whiteSpace: 'nowrap',
+                lineHeight: 1,
+                flexShrink: 0,
+                minWidth: 'auto',
+              }}
+            >
+              Личный кабинет
+            </Button>
           </Box>
         </Toolbar>
       </Container>

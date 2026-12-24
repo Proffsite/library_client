@@ -27,19 +27,19 @@ import { useNavigate } from 'react-router-dom'
 const slides = [
   {
     id: 1,
-    imageUrl: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200&q=80',
+    imageUrl: '/img/slide-1.jpg',
     title: 'Добро пожаловать в библиотеку!',
     description: 'Твой путь в мир книг и знаний.',
   },
   {
     id: 2,
-    imageUrl: 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=1200&q=80',
+    imageUrl: '/img/slide-2.jpg',
     title: 'Новые поступления',
     description: 'Свежие книги и бестселлеры ждут вас.',
   },
   {
     id: 3,
-    imageUrl: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1200&q=80',
+    imageUrl: '/img/slide-3.jpg',
     title: 'Присоединяйтесь к книжным клубам',
     description: 'Встречи с авторами и обсуждения книг.',
   },

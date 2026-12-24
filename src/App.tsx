@@ -11,7 +11,12 @@ import { MainLayout } from './layout/MainLayout'
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter
+      future={{
+        v7_startTransition: true,
+        v7_relativeSplatPath: true,
+      }}
+    >
       <div className="app-wrapper">
         <div className="app-container">
           <Routes>

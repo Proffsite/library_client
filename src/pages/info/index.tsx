@@ -6,7 +6,6 @@ import {
   CardContent,
   Button,
   Link,
-  Grid,
 } from '@mui/material'
 import MenuBookIcon from '@mui/icons-material/MenuBook'
 import LanguageIcon from '@mui/icons-material/Language'
@@ -42,7 +41,7 @@ const PAGES: Record<string, InfoPage> = {
     content:
       'Мы уважаем вашу приватность. Персональные данные используются только для оформления читательского билета и информирования о мероприятиях. Мы не передаём данные третьим лицам.',
   },
-    resources: {
+  resources: {
     title: 'Ресурсы',
     resources: [
       {
@@ -114,17 +113,31 @@ export default function Info() {
   }
 
   return (
-    <Box sx={{ p: 4, maxWidth: 900, mx: 'auto' }}>
+    <Box sx={{ p: { xs: 2, md: 4 }, maxWidth: 1100, mx: 'auto' }}>
       <Typography
-        variant="h5"
-        sx={{ fontWeight: 700, color: '#1b4332', mb: 3, textAlign: 'center' }}
+        variant="h4"
+        sx={{
+          fontWeight: 800,
+          color: '#1b4332',
+          mb: 4,
+          textAlign: 'center',
+        }}
       >
         {data.title}
       </Typography>
 
       {data.content && (
-        <Card sx={{ borderRadius: 3, boxShadow: 2 }}>
-          <CardContent sx={{ p: 4 }}>
+        <Card
+          elevation={0}
+          sx={{
+            borderRadius: 3,
+            border: '1px solid #e1ebe2',
+            boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
+            maxWidth: 800,
+            mx: 'auto',
+          }}
+        >
+          <CardContent sx={{ p: { xs: 3, md: 4 } }}>
             <Typography variant="body1" sx={{ color: '#333', lineHeight: 1.7 }}>
               {data.content}
             </Typography>
@@ -151,56 +164,71 @@ export default function Info() {
 
       {data.resources && (
         <>
-          <Grid container spacing={3}>
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' },
+              gap: 3,
+              justifyContent: 'center',
+            }}
+          >
             {data.resources.map((res) => (
-              <Grid size={{ xs: 12, sm: 6 }} key={res.title}>
-                <Card
+              <Card
+                key={res.title}
+                elevation={0}
+                sx={{
+                  height: '100%',
+                  borderRadius: 3,
+                  border: '1px solid #e1ebe2',
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
+                  transition: 'transform 0.2s, box-shadow 0.2s',
+                  '&:hover': {
+                    transform: 'translateY(-4px)',
+                    boxShadow: '0 8px 24px rgba(0,0,0,0.1)',
+                  },
+                }}
+              >
+                <CardContent
                   sx={{
-                    height: '100%',
-                    borderRadius: 3,
-                    border: '1px solid #e0e0e0',
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
-                    transition: 'transform 0.2s, box-shadow 0.2s',
-                    '&:hover': {
-                      transform: 'translateY(-4px)',
-                      boxShadow: '0 8px 24px rgba(0,0,0,0.1)',
-                    },
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 1.5,
+                    p: 3,
+                    textAlign: 'center',
+                    alignItems: 'center',
                   }}
                 >
-                  <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, p: 3 }}>
-                    <Box>{res.icon}</Box>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#1a1a1a' }}>
-                      {res.title}
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: '#6b6375', lineHeight: 1.5, flexGrow: 1 }}>
-                      {res.description}
-                    </Typography>
+                  <Box>{res.icon}</Box>
+                  <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#1a1a1a' }}>
+                    {res.title}
+                  </Typography>
+                  <Typography variant="body2" sx={{ color: '#6b6375', lineHeight: 1.5, flexGrow: 1 }}>
+                    {res.description}
+                  </Typography>
 
-                    <Link
-                      component="button"
-                      onClick={() => handleResourceClick(res.url, res.external)}
-                      underline="hover"
-                      sx={{
-                        color: '#2e7d32',
-                        fontWeight: 600,
-                        fontSize: '14px',
-                        alignSelf: 'flex-start',
-                        mt: 1,
-                        background: 'none',
-                        border: 'none',
-                        cursor: 'pointer',
-                        p: 0,
-                      }}
-                    >
-                      {res.external ? 'Перейти →' : 'Перейти →'}
-                    </Link>
-                  </CardContent>
-                </Card>
-              </Grid>
+                  <Link
+                    component="button"
+                    onClick={() => handleResourceClick(res.url, res.external)}
+                    underline="hover"
+                    sx={{
+                      color: '#2e7d32',
+                      fontWeight: 600,
+                      fontSize: '14px',
+                      mt: 1,
+                      background: 'none',
+                      border: 'none',
+                      cursor: 'pointer',
+                      p: 0,
+                    }}
+                  >
+                    Перейти →
+                  </Link>
+                </CardContent>
+              </Card>
             ))}
-          </Grid>
+          </Box>
 
-          <Box sx={{ mt: 3, display: 'flex', justifyContent: 'flex-end' }}>
+          <Box sx={{ mt: 4, display: 'flex', justifyContent: 'center' }}>
             <Button
               variant="outlined"
               startIcon={<ArrowBackIcon />}

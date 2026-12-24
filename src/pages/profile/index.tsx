@@ -75,11 +75,11 @@ export default function Profile() {
       <Container maxWidth="md">
         <Card elevation={0} sx={{ borderRadius: 3, border: '1px solid #e1ebe2', p: { xs: 2, md: 3 } }}>
           <CardContent>
-            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} sx={{ alignItems: 'center' }}>
-              <Box sx={{ position: 'relative' }}>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} sx={{ alignItems: 'flex-start' }}>
+              <Box sx={{ position: 'relative', flexShrink: 0, textAlign: 'center' }}>
                 <Avatar
                   src={user.avatar}
-                  sx={{ width: 96, height: 96, bgcolor: GREEN, fontSize: 36 }}
+                  sx={{ width: 96, height: 96, bgcolor: GREEN, fontSize: 36, mx: 'auto' }}
                 >
                   {user.name?.[0]?.toUpperCase() || 'Ч'}
                 </Avatar>
@@ -99,7 +99,7 @@ export default function Profile() {
                 </Button>
               </Box>
 
-              <Box sx={{ flexGrow: 1, width: '100%' }}>
+              <Box sx={{ flexGrow: 1, width: '100%', textAlign: 'left' }}>
                 {editing ? (
                   <Box component="form" onSubmit={handleSave}>
                     <Stack spacing={2}>
@@ -115,11 +115,34 @@ export default function Profile() {
                         value={birthDate}
                         onChange={(e) => setBirthDate(e.target.value)}
                       />
-                      <Stack direction="row" spacing={1}>
-                        <Button type="submit" variant="contained" sx={{ bgcolor: GREEN, '&:hover': { bgcolor: '#1b5e20' }, textTransform: 'none' }}>
+                      <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', justifyContent: 'flex-start' }}>
+                        <Button
+                          type="submit"
+                          variant="contained"
+                          sx={{
+                            bgcolor: GREEN,
+                            '&:hover': { bgcolor: '#1b5e20' },
+                            textTransform: 'none',
+                            height: 40,
+                            px: 3,
+                            boxShadow: 'none',
+                          }}
+                        >
                           Сохранить
                         </Button>
-                        <Button variant="outlined" onClick={() => setEditing(false)} sx={{ textTransform: 'none', borderColor: GREEN, color: GREEN }}>
+                        <Button
+                          variant="outlined"
+                          onClick={() => setEditing(false)}
+                          sx={{
+                            textTransform: 'none',
+                            borderColor: GREEN,
+                            color: GREEN,
+                            height: 40,
+                            px: 3,
+                            borderWidth: '1px',
+                            '&:hover': { borderColor: '#1b5e20', borderWidth: '1px' },
+                          }}
+                        >
                           Отмена
                         </Button>
                       </Stack>
@@ -135,18 +158,33 @@ export default function Profile() {
                     <Typography sx={{ color: '#66736a', mb: 2 }}>
                       Дата рождения: {user.birthDate || 'не указана'}
                     </Typography>
-                    <Stack direction="row" spacing={1}>
+                    <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', justifyContent: 'flex-start' }}>
                       <Button
                         variant="contained"
                         onClick={() => setEditing(true)}
-                        sx={{ bgcolor: GREEN, '&:hover': { bgcolor: '#1b5e20' }, textTransform: 'none' }}
+                        sx={{
+                          bgcolor: GREEN,
+                          '&:hover': { bgcolor: '#1b5e20' },
+                          textTransform: 'none',
+                          height: 40,
+                          px: 3,
+                          boxShadow: 'none',
+                        }}
                       >
                         Редактировать профиль
                       </Button>
                       <Button
                         variant="outlined"
                         onClick={handleLogout}
-                        sx={{ textTransform: 'none', borderColor: '#b71c1c', color: '#b71c1c' }}
+                        sx={{
+                          textTransform: 'none',
+                          borderColor: '#b71c1c',
+                          color: '#b71c1c',
+                          height: 40,
+                          px: 3,
+                          borderWidth: '1px',
+                          '&:hover': { borderColor: '#8e0000', color: '#8e0000', borderWidth: '1px' },
+                        }}
                       >
                         Выйти
                       </Button>

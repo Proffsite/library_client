@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router-dom'
 import footerLogo from '../img/logo_footer.png'
 
 function Footer() {
-     const navigate = useNavigate()
+  const navigate = useNavigate()
 
   const linkStyle = {
     color: '#ffffff',
@@ -32,7 +32,7 @@ function Footer() {
           pt: 6,
           pb: 4,
           px: 4,
-          borderRadius: '0 0 20px 20px'
+          borderRadius: '0 0 20px 20px',
         }}
       >
         <Box
@@ -65,9 +65,6 @@ function Footer() {
           <Box sx={{ gridColumn: { xs: 'span 1', sm: 'span 1', md: 'span 2' } }}>
             <Link component="button" onClick={() => navigate('/info/about')} underline="hover" sx={linkStyle}>
               О нас
-            </Link>
-            <Link component="button" onClick={() => navigate('/info/rules')} underline="hover" sx={linkStyle}>
-              Правила пользования
             </Link>
           </Box>
 
@@ -113,10 +110,8 @@ function Footer() {
               </Button>
             </Box>
           </Box>
-
         </Box>
       </Box>
-      
     </footer>
   )
 }

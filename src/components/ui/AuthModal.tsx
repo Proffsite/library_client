@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
+import { useNavigate } from 'react-router-dom'
 import {
   Dialog,
   DialogTitle,
@@ -12,7 +13,8 @@ import {
   Box,
   Typography,
 } from '@mui/material'
-//import { login, register, type User } from '../../store/userSlice'
+import type { AppDispatch } from '../../store'
+import { login, register } from '../../features/user/userSlice'
 
 interface AuthModalProps {
   open: boolean
@@ -20,10 +22,12 @@ interface AuthModalProps {
 }
 
 export default function AuthModal({ open, onClose }: AuthModalProps) {
-  const dispatch = useDispatch()
+  const dispatch = useDispatch<AppDispatch>()
+  const navigate = useNavigate()
   const [tab, setTab] = useState(0)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
+  const [phone, setPhone] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
 
@@ -32,28 +36,28 @@ export default function AuthModal({ open, onClose }: AuthModalProps) {
       setError('Заполните все поля')
       return
     }
+    if (!email.includes('@')) {
+      setError('Введите корректный email')
+      return
+    }
     if (password.length < 4) {
       setError('Пароль должен быть не менее 4 символов')
       return
     }
 
-    // const user: User = {
-    //   name: tab === 1 ? name : email.split('@')[0],
-    //   email,
-    //   cardNumber: tab === 1 ? `LIB-${Date.now().toString().slice(-6)}` : undefined,
-    // }
-
-    // if (tab === 1) {
-    //   dispatch(register(user))
-    // } else {
-    //   dispatch(login(user))
-    // }
+    if (tab === 1) {
+      dispatch(register({ name, email, phone: phone || undefined }))
+    } else {
+      dispatch(login({ name: name || 'Читатель', email, phone: phone || undefined }))
+    }
 
     setError('')
     setName('')
     setEmail('')
+    setPhone('')
     setPassword('')
     onClose()
+    navigate('/profile')
   }
 
   return (
@@ -64,14 +68,14 @@ export default function AuthModal({ open, onClose }: AuthModalProps) {
 
       <DialogContent>
         <Tabs value={tab} onChange={(_, v) => setTab(v)} centered sx={{ mb: 2 }}>
-          <Tab label="Вход" />
-          <Tab label="Регистрация" />
+          <Tab label="Вход" sx={{ textTransform: 'none' }} />
+          <Tab label="Регистрация" sx={{ textTransform: 'none' }} />
         </Tabs>
 
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           {tab === 1 && (
             <TextField
-              label="Имя"
+              label="ФИО"
               value={name}
               onChange={(e) => setName(e.target.value)}
               fullWidth
@@ -83,6 +87,13 @@ export default function AuthModal({ open, onClose }: AuthModalProps) {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            fullWidth
+            size="small"
+          />
+          <TextField
+            label="Телефон"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
             fullWidth
             size="small"
           />
