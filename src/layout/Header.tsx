@@ -23,7 +23,11 @@ import logo from '../img/logo.png'
 const pages = [
   { label: 'Главная', path: '/' },
   { label: 'Новинки книг', hash: '#new' },
+<<<<<<< HEAD
   { label: 'Электронный каталог', path: '/catalog' },
+=======
+  { label: 'Электронный каталог', hash: '#catalog' },
+>>>>>>> 8e6b4cd64bdef8dee48f37f78ae234e7f4e7653e
   { label: 'Услуги', hash: '#services' },
   { label: 'Мероприятия', hash: '#events' },
   { label: 'Контакты', hash: '#contacts' },

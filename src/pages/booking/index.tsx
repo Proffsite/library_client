@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import {
   Alert,
@@ -47,8 +47,6 @@ export default function Booking() {
   const [guests, setGuests] = useState('1')
   const [sent, setSent] = useState(false)
 
-  const title = useMemo(() => event?.title ?? 'Бронирование мероприятия', [event])
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     setSent(true)
@@ -75,7 +73,7 @@ export default function Booking() {
     <Box sx={{ bgcolor: '#f5f8f5', py: { xs: 4, md: 6 }, minHeight: '70vh' }}>
       <Container maxWidth="md">
         <Typography variant="h4" sx={{ color: DARK_GREEN, fontWeight: 800, mb: 1, textAlign: 'left' }}>
-          {title}
+          {event.title}
         </Typography>
         <Typography sx={{ color: '#66736a', mb: 3, textAlign: 'left' }}>
           {event.description}

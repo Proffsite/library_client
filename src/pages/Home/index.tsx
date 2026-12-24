@@ -6,7 +6,6 @@ import {
   Typography,
   Card,
   CardContent,
-  Grid,
   Button,
 } from '@mui/material'
 import type { RootState, AppDispatch } from '../../store'
@@ -156,86 +155,98 @@ export default function Home() {
         <Typography variant="h5" sx={{ fontWeight: 700, color: '#1b4332', mb: 3, textAlign: 'left' }}>
           Услуги
         </Typography>
-        <Grid container spacing={3}>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
+            gap: 3,
+          }}
+        >
           {services.map((item) => (
-            <Grid size={{ xs: 12, sm: 6, md: 4 }} key={item.title}>
-              <Card sx={cardStyle}>
-                <CardContent sx={{ textAlign: 'center', p: 3, flexGrow: 1 }}>
-                  <Box sx={{ mb: 2 }}>{item.icon}</Box>
-                  <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#1a1a1a', mb: 1 }}>
-                    {item.title}
-                  </Typography>
-                  <Typography variant="body2" sx={{ color: '#6b6375', lineHeight: 1.4 }}>
-                    {item.description}
-                  </Typography>
-                </CardContent>
-              </Card>
-            </Grid>
+            <Card sx={cardStyle} key={item.title}>
+              <CardContent sx={{ textAlign: 'center', p: 3, flexGrow: 1 }}>
+                <Box sx={{ mb: 2 }}>{item.icon}</Box>
+                <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#1a1a1a', mb: 1 }}>
+                  {item.title}
+                </Typography>
+                <Typography variant="body2" sx={{ color: '#6b6375', lineHeight: 1.4 }}>
+                  {item.description}
+                </Typography>
+              </CardContent>
+            </Card>
           ))}
-        </Grid>
+        </Box>
       </Box>
 
       <Box id="events" sx={{ maxWidth: 1200, mx: 'auto', mt: 10, pt: 4 }}>
         <Typography variant="h5" sx={{ fontWeight: 700, color: '#1b4332', mb: 3, textAlign: 'left' }}>
           Мероприятия
         </Typography>
-        <Grid container spacing={3}>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' },
+            gap: 3,
+          }}
+        >
           {events.map((item) => (
-            <Grid size={{ xs: 12, sm: 6, md: 3 }} key={item.title}>
-              <Card sx={cardStyle}>
-                <CardContent sx={{ textAlign: 'center', p: 3, flexGrow: 1 }}>
-                  <Box sx={{ mb: 2 }}>{item.icon}</Box>
-                  <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#1a1a1a', mb: 1 }}>
-                    {item.title}
-                  </Typography>
-                  <Typography variant="body2" sx={{ color: '#6b6375', lineHeight: 1.4, mb: 2 }}>
-                    {item.description}
-                  </Typography>
-                  <Button
-                    variant="contained"
-                    size="small"
-                    onClick={() => handleBookEvent(item.slug)}
-                    sx={{
-                      backgroundColor: '#2e7d32',
-                      '&:hover': { backgroundColor: '#1b5e20' },
-                      textTransform: 'none',
-                      borderRadius: '8px',
-                      fontWeight: 500,
-                      mt: 'auto',
-                    }}
-                  >
-                    Забронировать
-                  </Button>
-                </CardContent>
-              </Card>
-            </Grid>
+            <Card sx={cardStyle} key={item.title}>
+              <CardContent sx={{ textAlign: 'center', p: 3, flexGrow: 1 }}>
+                <Box sx={{ mb: 2 }}>{item.icon}</Box>
+                <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#1a1a1a', mb: 1 }}>
+                  {item.title}
+                </Typography>
+                <Typography variant="body2" sx={{ color: '#6b6375', lineHeight: 1.4, mb: 2 }}>
+                  {item.description}
+                </Typography>
+                <Button
+                  variant="contained"
+                  size="small"
+                  onClick={() => handleBookEvent(item.slug)}
+                  sx={{
+                    backgroundColor: '#2e7d32',
+                    '&:hover': { backgroundColor: '#1b5e20' },
+                    textTransform: 'none',
+                    borderRadius: '8px',
+                    fontWeight: 500,
+                    mt: 'auto',
+                  }}
+                >
+                  Забронировать
+                </Button>
+              </CardContent>
+            </Card>
           ))}
-        </Grid>
+        </Box>
       </Box>
 
       <Box id="contacts" sx={{ maxWidth: 1200, mx: 'auto', mt: 10, pt: 4 }}>
         <Typography variant="h5" sx={{ fontWeight: 700, color: '#1b4332', mb: 3, textAlign: 'left' }}>
           Контакты
         </Typography>
-        <Grid container spacing={3}>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
+            gap: 3,
+          }}
+        >
           {contacts.map((item) => (
-            <Grid size={{ xs: 12, sm: 6, md: 4 }} key={item.title}>
-              <Card sx={cardStyle}>
-                <CardContent sx={{ display: 'flex', alignItems: 'center', gap: 2, p: 3 }}>
-                  {item.icon}
-                  <Box sx={{ textAlign: 'left' }}>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#1a1a1a' }}>
-                      {item.title}
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: '#6b6375' }}>
-                      {item.value}
-                    </Typography>
-                  </Box>
-                </CardContent>
-              </Card>
-            </Grid>
+            <Card sx={cardStyle} key={item.title}>
+              <CardContent sx={{ display: 'flex', alignItems: 'center', gap: 2, p: 3 }}>
+                {item.icon}
+                <Box sx={{ textAlign: 'left' }}>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#1a1a1a' }}>
+                    {item.title}
+                  </Typography>
+                  <Typography variant="body2" sx={{ color: '#6b6375' }}>
+                    {item.value}
+                  </Typography>
+                </Box>
+              </CardContent>
+            </Card>
           ))}
-        </Grid>
+        </Box>
       </Box>
     </div>
   )
